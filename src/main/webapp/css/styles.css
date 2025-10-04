@@ -1,0 +1,128 @@
+/* Variables simples */
+:root{
+  --bg:#f8fafc;
+  --surface:#ffffff;
+  --text:#0f172a;
+  --primary:#dc2626;
+  --border:#e5e7eb;
+  --link:#1d4ed8;
+}
+
+/* Box model básico */
+*{ box-sizing:border-box; }
+html,body{ margin:0; padding:0; }
+img{ max-width:100%; height:auto; display:block; }
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height:1.6;
+}
+
+a{ color:var(--link); text-decoration:none; }
+a:hover{ text-decoration:underline; }     /* pseudo-clase */
+a:focus{ outline:2px dashed var(--primary); outline-offset:2px; } /* pseudo-clase */
+
+header{
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  padding:16px;
+}
+header h1{
+  margin:0 0 8px;
+  color:var(--primary);
+  font-size: 28px;           /* en vez de clamp() */
+}
+header img.avatar{
+  width:140px;
+  height:auto;
+  border-radius:8px;
+  border:2px solid var(--border);
+}
+
+/* Navegación: display:flex sin sticky */
+nav ul{
+  list-style:none;
+  margin:0;
+  padding:8px 16px;
+  display:flex;
+  gap:12px;
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+}
+nav a{
+  color:#334155;
+  padding:4px 8px;
+  border-radius:6px;
+}
+nav a:hover{ background:#f1f5f9; }
+nav a[aria-current="page"]{ background:var(--primary); color:#fff; } /* atributo (tema visto) */
+
+main{
+  max-width:900px;
+  margin:16px auto;
+  padding:0 16px;
+}
+
+/* Secciones como “tarjetas” (box model) */
+.section-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:14px;
+  margin:12px 0;
+}
+
+/* Títulos con pseudo-elemento */
+main h2{
+  color:#334155;
+  margin:4px 0 12px;
+  position:relative;
+}
+main h2::after{              /* pseudo-elemento */
+  content:"";
+  display:block;
+  height:3px; width:56px;
+  background:var(--primary);
+  margin-top:6px;
+}
+
+/* Listas alternando fondo (pseudo-clase) */
+ul.lista-intereses li:nth-child(odd){ background:#f8fafc; }
+ul.lista-intereses, ul.lista-idiomas{ padding-left:20px; }
+
+/* Ejemplo ::first-line y ::selection */
+section#bio p::first-line{ font-variant: small-caps; }
+::selection{ background:#fde68a; color:#111; }
+
+/* Experiencia/educación: barra lateral simple */
+#educacion article, #experiencia article{
+  border-left: 4px solid var(--primary);
+  padding-left: 12px;
+  margin:12px 0;
+}
+
+/* Horario: overflow (tema width/height/overflow) */
+figure.horario{
+  max-width:100%;
+  overflow:auto;
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:8px;
+}
+
+/* Footer */
+footer{
+  background:var(--surface);
+  border-top:1px solid var(--border);
+  color:#6b7280;
+  text-align:center;
+  padding:16px;
+}
+
+/* Float de la foto solo en pantallas grandes (float + clearfix) */
+@media (min-width: 900px){
+  header img.avatar{ float:left; margin:0 12px 8px 0; }
+  header::after{ content:""; display:block; clear:both; }
+}
